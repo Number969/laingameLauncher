@@ -1,0 +1,267 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <!-- WebView -->
+    <WebView
+        android:id="@+id/webView"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent" />
+
+    <!-- Gamepad Overlay -->
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/gamepadOverlay"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:padding="12dp">
+
+        <!-- ================= D-PAD (Diamond) ================= -->
+
+        <View
+            android:id="@+id/dpadCenter"
+            android:layout_width="1dp"
+            android:layout_height="1dp"
+            android:visibility="invisible"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            android:layout_marginBottom="110dp"
+            android:layout_marginStart="80dp" />
+
+        <Button
+            android:id="@+id/btnUp"
+            android:layout_width="60dp"
+            android:layout_height="60dp"
+            android:text="↑"
+            android:background="@drawable/circle_outline"
+            app:backgroundTint="@null"
+            android:textColor="@android:color/white"
+            app:layout_constraintBottom_toTopOf="@id/dpadCenter"
+            app:layout_constraintStart_toStartOf="@id/dpadCenter"
+            app:layout_constraintEnd_toEndOf="@id/dpadCenter"
+            android:layout_marginBottom="25dp" />
+
+        <Button
+            android:id="@+id/btnDown"
+            android:layout_width="60dp"
+            android:layout_height="60dp"
+            android:text="↓"
+            android:background="@drawable/circle_outline"
+            app:backgroundTint="@null"
+            android:textColor="@android:color/white"
+            app:layout_constraintTop_toBottomOf="@id/dpadCenter"
+            app:layout_constraintStart_toStartOf="@id/dpadCenter"
+            app:layout_constraintEnd_toEndOf="@id/dpadCenter"
+            android:layout_marginTop="25dp" />
+
+        <Button
+            android:id="@+id/btnLeft"
+            android:layout_width="60dp"
+            android:layout_height="60dp"
+            android:text="←"
+            android:background="@drawable/circle_outline"
+            app:backgroundTint="@null"
+            android:textColor="@android:color/white"
+            app:layout_constraintEnd_toStartOf="@id/dpadCenter"
+            app:layout_constraintTop_toTopOf="@id/dpadCenter"
+            app:layout_constraintBottom_toBottomOf="@id/dpadCenter"
+            android:layout_marginEnd="25dp" />
+
+        <Button
+            android:id="@+id/btnRight"
+            android:layout_width="60dp"
+            android:layout_height="60dp"
+            android:text="→"
+            android:background="@drawable/circle_outline"
+            app:backgroundTint="@null"
+            android:textColor="@android:color/white"
+            app:layout_constraintStart_toEndOf="@id/dpadCenter"
+            app:layout_constraintTop_toTopOf="@id/dpadCenter"
+            app:layout_constraintBottom_toBottomOf="@id/dpadCenter"
+            android:layout_marginStart="25dp" />
+
+        <!-- ================= FACE BUTTONS (Diamond) ================= -->
+
+        <View
+            android:id="@+id/faceButtonsCenter"
+            android:layout_width="1dp"
+            android:layout_height="1dp"
+            android:visibility="invisible"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            android:layout_marginBottom="110dp"
+            android:layout_marginEnd="80dp" />
+
+        <Button
+            android:id="@+id/btnTriangle"
+            android:layout_width="60dp"
+            android:layout_height="60dp"
+            android:text="△"
+            android:background="@drawable/circle_outline"
+            app:backgroundTint="@null"
+            android:textColor="@android:color/white"
+            app:layout_constraintBottom_toTopOf="@id/faceButtonsCenter"
+            app:layout_constraintStart_toStartOf="@id/faceButtonsCenter"
+            app:layout_constraintEnd_toEndOf="@id/faceButtonsCenter"
+            android:layout_marginBottom="25dp" />
+
+        <Button
+            android:id="@+id/btnCross"
+            android:layout_width="60dp"
+            android:layout_height="60dp"
+            android:text="✕"
+            android:background="@drawable/circle_outline"
+            app:backgroundTint="@null"
+            android:textColor="@android:color/white"
+            app:layout_constraintTop_toBottomOf="@id/faceButtonsCenter"
+            app:layout_constraintStart_toStartOf="@id/faceButtonsCenter"
+            app:layout_constraintEnd_toEndOf="@id/faceButtonsCenter"
+            android:layout_marginTop="25dp" />
+
+        <Button
+            android:id="@+id/btnSquare"
+            android:layout_width="60dp"
+            android:layout_height="60dp"
+            android:text="□"
+            android:background="@drawable/circle_outline"
+            app:backgroundTint="@null"
+            android:textColor="@android:color/white"
+            app:layout_constraintEnd_toStartOf="@id/faceButtonsCenter"
+            app:layout_constraintTop_toTopOf="@id/faceButtonsCenter"
+            app:layout_constraintBottom_toBottomOf="@id/faceButtonsCenter"
+            android:layout_marginEnd="25dp" />
+
+        <Button
+            android:id="@+id/btnCircle"
+            android:layout_width="60dp"
+            android:layout_height="60dp"
+            android:text="○"
+            android:background="@drawable/circle_outline"
+            app:backgroundTint="@null"
+            android:textColor="@android:color/white"
+            app:layout_constraintStart_toEndOf="@id/faceButtonsCenter"
+            app:layout_constraintTop_toTopOf="@id/faceButtonsCenter"
+            app:layout_constraintBottom_toBottomOf="@id/faceButtonsCenter"
+            android:layout_marginStart="25dp" />
+
+        <!-- ================= SHOULDERS ================= -->
+
+        <Button
+            android:id="@+id/btnL1"
+            android:layout_width="70dp"
+            android:layout_height="44dp"
+            android:text="L1"
+            android:background="@drawable/button_outline"
+            app:backgroundTint="@null"
+            android:textColor="@android:color/white"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintStart_toStartOf="parent"/>
+
+        <Button
+            android:id="@+id/btnL2"
+            android:layout_width="70dp"
+            android:layout_height="44dp"
+            android:text="L2"
+            android:background="@drawable/button_outline"
+            app:backgroundTint="@null"
+            android:textColor="@android:color/white"
+            app:layout_constraintTop_toBottomOf="@id/btnL1"
+            app:layout_constraintStart_toStartOf="@id/btnL1"/>
+
+        <Button
+            android:id="@+id/btnR1"
+            android:layout_width="70dp"
+            android:layout_height="44dp"
+            android:text="R1"
+            android:background="@drawable/button_outline"
+            app:backgroundTint="@null"
+            android:textColor="@android:color/white"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"/>
+
+        <Button
+            android:id="@+id/btnR2"
+            android:layout_width="70dp"
+            android:layout_height="44dp"
+            android:text="R2"
+            android:background="@drawable/button_outline"
+            app:backgroundTint="@null"
+            android:textColor="@android:color/white"
+            app:layout_constraintTop_toBottomOf="@id/btnR1"
+            app:layout_constraintEnd_toEndOf="@id/btnR1"/>
+
+        <!-- ================= SELECT / START ================= -->
+
+        <Button
+            android:id="@+id/btnSelect"
+            android:layout_width="72dp"
+            android:layout_height="40dp"
+            android:text="▬"
+            android:background="@drawable/button_outline"
+            app:backgroundTint="@null"
+            android:textColor="@android:color/white"
+            app:layout_constraintTop_toBottomOf="@id/btnExtra1"
+            app:layout_constraintStart_toStartOf="@id/btnExtra1"
+            app:layout_constraintEnd_toEndOf="@id/btnExtra1"
+            android:layout_marginTop="8dp"/>
+
+        <Button
+            android:id="@+id/btnStart"
+            android:layout_width="72dp"
+            android:layout_height="40dp"
+            android:text="▶"
+            android:background="@drawable/button_outline"
+            app:backgroundTint="@null"
+            android:textColor="@android:color/white"
+            app:layout_constraintTop_toBottomOf="@id/btnExtra2"
+            app:layout_constraintStart_toStartOf="@id/btnExtra2"
+            app:layout_constraintEnd_toEndOf="@id/btnExtra2"
+            android:layout_marginTop="8dp"/>
+
+
+        <!-- ================= EXTRA BUTTONS ================= -->
+
+        <Button
+            android:id="@+id/btnExtra1"
+            android:layout_width="60dp"
+            android:layout_height="40dp"
+            android:text="EX1"
+            android:background="@drawable/button_outline"
+            app:backgroundTint="@null"
+            android:textColor="@android:color/white"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintStart_toEndOf="@id/btnL1"
+            android:layout_marginStart="16dp"/>
+
+        <Button
+            android:id="@+id/btnExtra2"
+            android:layout_width="60dp"
+            android:layout_height="40dp"
+            android:text="EX2"
+            android:background="@drawable/button_outline"
+            app:backgroundTint="@null"
+            android:textColor="@android:color/white"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintEnd_toStartOf="@id/btnR1"
+            android:layout_marginEnd="16dp"/>
+
+        <!-- ================= TOGGLE DRAG ================= -->
+
+        <Button
+            android:id="@+id/btnToggleMove"
+            android:layout_width="40dp"
+            android:layout_height="24dp"
+            android:text="EDIT"
+            android:textSize="8sp"
+            android:padding="0dp"
+            android:background="@android:color/transparent"
+            app:backgroundTint="@null"
+            android:textColor="@android:color/white"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+</FrameLayout>
